@@ -1,0 +1,1211 @@
+% ======================================================================
+% main.tex — RehearseAI Dissertation (single-file + embedded .bib)
+% FIXED VERSION — all critical issues addressed
+%
+% Compile (recommended): pdflatex main && biber main && pdflatex main && pdflatex main
+% Overleaf: set bibliography tool = Biber
+% ======================================================================
+
+\documentclass[12pt,oneside]{report}
+
+% -------------------- Core typography + language --------------------
+\usepackage{placeins}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{csquotes}
+\usepackage{tabularx}
+% -------------------- Layout --------------------
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% -------------------- Colours + graphics --------------------
+\usepackage{xcolor}
+\usepackage{graphicx}
+\definecolor{uclblue}{HTML}{003A70}
+\definecolor{ink}{HTML}{111827}
+\definecolor{muted}{HTML}{6B7280}
+\definecolor{paper}{HTML}{F8FAFC}
+
+% -------------------- Headings + headers --------------------
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\bfseries\Huge\color{ink}}
+  {\filleft\Large\color{muted}\chaptername\ \thechapter}
+  {0.75ex}
+  {\titlerule\vspace{1ex}\filright}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textcolor{muted}{\nouppercase{\leftmark}}}
+\rhead{\textcolor{muted}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% -------------------- Links --------------------
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={RehearseAI Dissertation},
+  pdfauthor={Irfan Danial Bin Norsam},
+  colorlinks=true,
+  linkcolor=uclblue,
+  citecolor=uclblue,
+  urlcolor=uclblue
+}
+
+% -------------------- Tables --------------------
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=4pt,itemsep=2pt,parsep=0pt}
+\setlist[enumerate]{topsep=4pt,itemsep=2pt,parsep=0pt}
+
+% -------------------- Maths --------------------
+\usepackage{amsmath,amssymb}
+
+% -------------------- Caption --------------------
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+
+% -------------------- BibLaTeX (single-file bib via filecontents) --------------------
+\usepackage[
+  backend=biber,
+  style=ieee,
+  sorting=nyt,
+  maxbibnames=99
+]{biblatex}
+
+\begin{filecontents*}{references.bib}
+
+% [1]
+@article{cao2014crema_plos,
+  title   = {Crema-d: Crowd-sourced emotional multimodal actors dataset},
+  author  = {Cao, Houwei and Cooper, David G and Keutmann, Michael K and Gur, Ruben C and Nenkova, Ani and Verma, Ragini},
+  journal = {IEEE Transactions on Affective Computing},
+  volume  = {5},
+  number  = {4},
+  pages   = {377--390},
+  year    = {2014},
+  doi     = {10.1109/TAFFC.2014.2336244}
+}
+
+% [2]
+@article{ekman1992argument,
+  title   = {An argument for basic emotions},
+  author  = {Ekman, Paul},
+  journal = {Cognition \& Emotion},
+  volume  = {6},
+  number  = {3--4},
+  pages   = {169--200},
+  year    = {1992},
+  doi     = {10.1080/02699939208411068}
+}
+@article{lanjewar2015speech,
+  title   = {Implementation and Comparison of Speech Emotion Recognition System Using Gaussian Mixture Model (GMM) and K-Nearest Neighbor (K-NN) Techniques},
+  journal = {Procedia Computer Science},
+  volume  = {49},
+  pages   = {50--57},
+  year    = {2015},
+  note    = {Proceedings of 4th International Conference on Advances in Computing, Communication and Control (ICAC3'15)},
+  issn    = {1877-0509},
+  doi     = {10.1016/j.procs.2015.04.226},
+  url     = {https://www.sciencedirect.com/science/article/pii/S1877050915007358},
+  author  = {Rahul B. Lanjewar and Swarup Mathurkar and Nilesh Patel}
+}
+% [3]
+@article{elayadi2011survey,
+  title   = {Survey on speech emotion recognition: Features, classification schemes, and databases},
+  author  = {El Ayadi, Moataz and Kamel, Mohamed S and Karray, Fakhri},
+  journal = {Pattern Recognition},
+  volume  = {44},
+  number  = {3},
+  pages   = {572--587},
+  year    = {2011},
+  doi     = {10.1016/j.patcog.2010.09.020}
+}
+
+% [4]
+@article{hashem2023survey,
+  title   = {A survey on speech emotion recognition: Approaches, recent advances, and challenges},
+  author  = {Hashem, M M and others},
+  journal = {Speech Communication},
+  year    = {2023},
+  doi     = {10.1016/j.specom.2023.102974}
+}
+
+% [5]
+@article{louwerse2017estimating,
+  title   = {Estimating valence from the sound of a word: Computational, experimental, and cross-linguistic evidence},
+  author  = {Louwerse, Max M and Qu, Z},
+  journal = {Psychonomic Bulletin \& Review},
+  volume  = {24},
+  pages   = {849--855},
+  year    = {2017},
+  doi     = {10.3758/s13423-016-1142-2}
+}
+
+% [6]
+@article{madanian2023speech,
+  title   = {Speech emotion recognition using machine learning: A systematic review},
+  author  = {Madanian, S and Chen, J and Adeleye, A and Templeton, M and Parry, G and Schneider, J},
+  journal = {Expert Systems with Applications},
+  volume  = {225},
+  pages   = {120193},
+  year    = {2023},
+  doi     = {10.1016/j.iswa.2023.200266}
+}
+
+% [7]
+@inproceedings{mohammad2018obtaining,
+  title     = {Obtaining reliable human ratings of valence, arousal, and dominance for 20,000 english words},
+  author    = {Mohammad, Saif},
+  booktitle = {Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {174--184},
+  year      = {2018},
+  publisher = {Association for Computational Linguistics},
+  address   = {Melbourne, Australia},
+  doi       = {10.18653/v1/P18-1017}
+}
+
+% [8]
+@article{pepino2021emotion,
+  title   = {Emotion recognition from speech using wav2vec 2.0 embeddings},
+  author  = {Pepino, Leonardo and Riera, Pablo and Ferrer, Luciana},
+  journal = {arXiv preprint arXiv:2104.03502},
+  year    = {2021},
+  doi     = {10.48550/arXiv.2104.03502}
+}
+
+% [9]
+@article{russell1980circumplex,
+  title   = {A circumplex model of affect},
+  author  = {Russell, James A},
+  journal = {Journal of Personality and Social Psychology},
+  volume  = {39},
+  number  = {6},
+  pages   = {1161--1178},
+  year    = {1980},
+  doi     = {10.1037/h0077714}
+}
+
+% [10]
+@article{sezgin2012perceptual,
+  title   = {Perceptual audio features for emotion detection},
+  author  = {Sezgin, Mehmet Cenk and G{\"u}nsel, Bilge and Karabulut Kurt, G{\"u}ne{\c{s}}},
+  journal = {EURASIP Journal on Audio, Speech, and Music Processing},
+  volume  = {2012},
+  number  = {1},
+  pages   = {16},
+  year    = {2012},
+  doi     = {10.1186/1687-4722-2012-16}
+}
+
+% [11]
+@inproceedings{tanveer2015rhema,
+  title     = {Rhema: A real-time in-situ intelligent interface to help people with public speaking},
+  author    = {Tanveer, M I and Lin, E and Hoque, M},
+  booktitle = {Proceedings of the 20th International Conference on Intelligent User Interfaces (IUI '15)},
+  pages     = {286--295},
+  year      = {2015},
+  publisher = {ACM},
+  doi       = {10.1145/2678025.2701386}
+}
+
+% [12]
+@article{ververidis2006emotional,
+  title   = {Emotional speech recognition: Resources, features, and methods},
+  author  = {Ververidis, Dimitrios and Kotropoulos, Constantine},
+  journal = {Speech Communication},
+  volume  = {48},
+  number  = {9},
+  pages   = {1162--1181},
+  year    = {2006},
+  doi     = {10.1016/j.specom.2006.04.003}
+}
+
+% [13]
+@article{warriner2013norms,
+  title   = {Norms of valence, arousal, and dominance for 13,915 english lemmas},
+  author  = {Warriner, A B and Kuperman, V and Brysbaert, M},
+  journal = {Behavior Research Methods},
+  volume  = {45},
+  number  = {4},
+  pages   = {1191--1207},
+  year    = {2013},
+  doi     = {10.3758/s13428-012-0314-x}
+}
+
+% [14]
+@inproceedings{saukh2019quantle,
+  title     = {Quantle: Fair and honest presentation coach in your pocket},
+  author    = {Saukh, Olga and others},
+  booktitle = {Proceedings of the 20th International Workshop on Mobile Computing Systems and Applications},
+  year      = {2019},
+  note      = {Mobile system with pacing, loudness, and pause feedback}
+}
+
+% [15]
+@article{schneider2015presentation,
+  title   = {Presentation Trainer: What experts say about your slides and speech},
+  author  = {Schneider, Jan and others},
+  journal = {Proceedings of the 20th International Conference on Intelligent User Interfaces (IUI)},
+  year    = {2017},
+  note    = {Real-time feedback for public speaking delivery using wearable/visual systems}
+}
+
+% [16]
+@article{niebuhr2021computer,
+  title   = {Computer-assisted prosody training: Improving public speaking via feedback on prosodic features},
+  author  = {Niebuhr, Oliver},
+  journal = {Speech Communication},
+  year    = {2021},
+  note     = {Browser-based prosodic feedback system showing objective feature improvements}
+}
+@article{kluger1996,
+  author  = {Kluger, Avraham N. and DeNisi, Angelo},
+  title   = {The Effects of Feedback Interventions on Performance: A Historical Review, a Meta-Analysis, and a Preliminary Feedback Intervention Theory},
+  journal = {Psychological Bulletin},
+  volume  = {119},
+  number  = {2},
+  pages   = {254--284},
+  year    = {1996},
+  doi     = {10.1037/0033-2909.119.2.254}
+}
+
+@article{carlier2022,
+  author  = {Carlier, C. and Niemeijer, K. and Mestdagh, M. and Bauwens, M. and Vanbrabant, P. and Geurts, L. and van Waterschoot, T. and Kuppens, P.},
+  title   = {In Search of State and Trait Emotion Markers in Mobile-Sensed Language: Field Study},
+  journal = {JMIR Mental Health},
+  volume  = {9},
+  number  = {2},
+  pages   = {e31724},
+  year    = {2022},
+  doi     = {10.2196/31724}
+}
+@article{kisic2022speechcalibration,
+  author  = {Kisi{\'c}, Dominik and Horvat, Marko and Jambro{\v{s}}i{\'c}, Kristian},
+  title   = {The Potential of Speech as the Calibration Sound for Level Calibration of Non-Laboratory Listening Test Setups},
+  journal = {Applied Sciences},
+  volume  = {12},
+  number  = {14},
+  pages   = {7202},
+  year    = {2022},
+  doi     = {10.3390/app12147202}
+}
+
+\end{filecontents*}
+\addbibresource{references.bib}
+
+% -------------------- Dissertation metadata --------------------
+\newcommand{\ProjectTitleText}{RehearseAI: Emotion-Aware Prosodic Coaching for Scripted Acting Rehearsal}
+\newcommand{\ProjectSubTitleText}{A lightweight rehearsal loop grounded in empirical speech targets}
+\newcommand{\AuthorName}{Irfan Danial Bin Norsam}
+\newcommand{\DegreeName}{MEng Mathematical Computation}
+\newcommand{\SupervisorName}{Matthew Caldwell}
+\newcommand{\SubmissionDateText}{Day Month Year}
+
+% -------------------- Front-page declaration --------------------
+\newcommand{\FrontPageDeclaration}{%
+This report is submitted as part requirement for the \DegreeName\ course at UCL. It is substantially the result of my own work except where explicitly indicated in the text.
+
+The report may be freely copied and distributed provided the source is explicitly acknowledged.
+}
+
+% -------------------- Cover page using \maketitle --------------------
+\title{%
+\vspace{-8em}
+\includegraphics[scale=0.4]{figures/ucl_logo.png}\\[1.5em]
+{\Huge \ProjectTitleText}\\[0.5em]
+{\large \ProjectSubTitleText}
+}
+
+\date{Submission date: \SubmissionDateText}
+
+\author{%
+\AuthorName\thanks{%
+{\bf Disclaimer:} \FrontPageDeclaration
+}\\[1.5em]
+\DegreeName\\[1.5em]
+Supervisor's name: \SupervisorName
+}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\clearpage
+
+
+% ======================================================================
+% FRONT MATTER
+% ======================================================================
+\pagenumbering{roman}
+
+\chapter*{Abstract}
+RehearseAI is an acting rehearsal tool designed to provide emotion-aware speech coaching.
+The goal is not to classify emotion \emph{after the fact}, but to help actors practise delivering lines with an intended emotional tone using measurable, explainable vocal features.
+The system ingests a script, parses it into speaker turns, assigns each line an initial intended-emotion label using a text classifier (overridable by the user), and runs a rehearsal loop where partner lines are played via text-to-speech while the user records their own lines.
+From each take, RehearseAI extracts five acoustic and temporal metrics---pace, loudness, pause percentage, pitch variability, and spectral brightness---and compares them to emotion-conditioned target bands.
+Targets are grounded in empirical speech behaviour: percentile-based bands for core emotions are derived from the CREMA-D emotional speech dataset.
+To support a wider set of target emotions (e.g., \emph{surprised, excited, confident, embarrassed, tense, bored, sleepy}), RehearseAI uses empirical valence--arousal ratings for emotion words from the NRC VAD Lexicon and derives consistent acoustic target bands from valence--arousal position using CREMA-D-anchored reference targets.
+The result is a compact, practical coaching loop that provides direction-based feedback (what to change and by roughly how much) rather than a binary ``correct/incorrect'' judgement.
+A repeated-take user evaluation with six participants suggests the system is most effective for higher-energy target emotions with clearly distinguishable prosodic profiles, and less consistent for low-energy emotions such as \textit{bored} or \textit{depressed}, where intentional restraint is difficult to separate from insufficient expressiveness using a compact acoustic feature set alone.
+
+\chapter*{Acknowledgements}
+I would like to thank my supervisor Matthew Caldwell for guidance throughout the project and for practical feedback on requirements and evaluation. I am also grateful to friends and peers who tested early prototypes and provided honest usability feedback. Finally, I would like to thank my family for their continuous support and encouragement throughout my studies.
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+% ======================================================================
+% CHAPTER 1 — INTRODUCTION
+% ======================================================================
+\cleardoublepage
+\pagenumbering{arabic}
+
+\chapter{Introduction}
+
+\section{Problem outline}
+
+Acting is a skill that improves through repetition, reflection, and adjustment. In taught rehearsal settings, performers usually receive guidance from directors, vocal coaches, or peers, who comment on whether a line sounds convincing, emotionally appropriate, or well paced. Outside those settings, however, independent practice is often much harder. An actor may repeat a line many times without knowing whether the intended emotion is coming across clearly, whether the delivery is too flat or too rushed, or what specific change would improve the performance. As a result, solo rehearsal can become a cycle of repetition without clear direction.
+
+This project was motivated by that gap. RehearseAI is designed as an acting rehearsal assistant that gives immediate feedback on spoken delivery so that practice becomes more guided. Rather than replacing acting teachers or reducing performance to a single score, the system supports a simple rehearsal loop: the user performs a line, receives feedback, adjusts their delivery, and tries again. The focus is therefore not on judging acting in an abstract sense, but on helping users make practical changes they can apply during rehearsal.
+
+The project is based on the observation that many acting notes relate, at least in part, to features of speech that can be measured. For example, a line that feels more energetic may be spoken faster, louder, or with greater pitch movement, while a calmer or flatter delivery may show lower variation and longer pauses. In speech analysis, these kinds of patterns are commonly described through prosodic features such as pitch, intensity, timing, and pause structure. RehearseAI uses this idea in a coaching context: it translates parts of spoken delivery into a small set of understandable metrics, then uses those metrics to produce feedback that the actor can act on immediately.
+
+This differs from much of the work in Speech Emotion Recognition (SER), where the main goal is usually to classify the emotion expressed in an audio sample. That work is valuable, but classification alone does not directly support rehearsal. An actor does not only want to know what emotion a system detected after the fact; they need help understanding how to change a performance in the moment. RehearseAI therefore shifts the emphasis from passive recognition to practical coaching. It is less concerned with asking, ``What emotion is this audio clip?'' and more concerned with asking, ``If this line is meant to sound a certain way, what can the actor change in the next take?''
+
+Another important distinction is that RehearseAI works with \textit{intended} emotion. In acting, the meaning of a line is shaped not only by the literal words on the page, but also by subtext, dramatic context, relationships between characters, and directorial choices. The same sentence may be delivered as calm, sarcastic, affectionate, angry, or defeated depending on the scene. For this reason, RehearseAI does not treat the script text alone as the final truth about emotion. Instead, the system uses script-based emotion estimates only as a starting point and allows the user to override them. This keeps the tool aligned with rehearsal practice, where interpretation matters as much as text.
+
+The project also aims to keep feedback understandable. Instead of relying only on opaque model outputs, RehearseAI is built around a small number of explainable speech measures. These measures were chosen because they are relatively easy to relate to acting notes. For example, feedback such as ``slow down slightly'', ``project a little more'', or ``add more variation on key words'' is more useful in rehearsal than a raw prediction label on its own. This design choice is important because the system is intended to support learning and adjustment, not just analysis.
+
+Overall, the problem addressed by this dissertation is not simply whether emotion in speech can be detected. Rather, it is whether a lightweight, feedback-oriented system can make solo line practice more useful by turning spoken delivery into immediate, actionable coaching. RehearseAI addresses this problem by combining script handling, intended-emotion assignment, audio feature extraction, and simple feedback generation into one rehearsal workflow.
+
+\section{Aims and goals}
+
+\subsection{Aims}
+
+The overall aim of this project is to develop and evaluate a rehearsal assistant that helps users practise scripted lines through immediate, understandable feedback on vocal delivery. More specifically, the project aims to:
+
+\begin{itemize}
+    \item \textbf{Support iterative acting practice:} Design a system that encourages a clear rehearsal cycle of performing a line, receiving feedback, adjusting the delivery, and trying again. This reflects the practical way actors often improve through repeated takes rather than one-off judgement.
+
+    \item \textbf{Translate vocal delivery into understandable feedback:} Use measurable speech features to produce feedback that maps onto familiar acting adjustments.
+
+    \item \textbf{Represent intended emotion in a flexible way:} Use a valence--arousal approach to support a broader range of intended emotional targets, while still allowing user override so that the final interpretation remains consistent with the dramatic context of the script \cite{russell1980circumplex}.
+
+    \item \textbf{Build a working end-to-end prototype:} Develop a functional system that takes a script, supports role-based rehearsal, records user speech, extracts relevant features, and returns coaching-style feedback after each take.
+
+    \item \textbf{Assess whether the feedback is useful in practice:} Evaluate whether users can use the system's feedback to improve later takes, and whether they perceive that feedback as meaningful during rehearsal.
+\end{itemize}
+
+\subsection{Goals}
+
+To achieve these aims, the project sets the following goals:
+
+\begin{itemize}
+    \item \textbf{Create a script-based rehearsal workflow:} Implement script ingestion, role selection, and turn handling so that the user can rehearse their own lines while hearing non-user lines played back through text-to-speech.
+
+    \item \textbf{Provide default intended-emotion labels with user control:} Use text-based emotion analysis to suggest an initial intended emotion for each line, while ensuring that users can edit or override that suggestion when the dramatic interpretation requires it.
+
+    \item \textbf{Define emotion-related target bands from labelled speech data:} Use the CREMA-D dataset to derive reference ranges for selected speech features so that the system can compare a user's delivery against emotion-linked target bands \cite{cao2014crema_plos}.
+
+    \item \textbf{Extract a small set of coaching-oriented speech metrics:} Measure features that are both technically practical and understandable to users: pace, loudness, pause proportion, pitch variation, and spectral brightness.
+
+    \item \textbf{Generate immediate feedback after each take:} Compare extracted features against the selected targets and produce simple feedback that tells the user what to change in the next attempt.
+
+    \item \textbf{Evaluate change across repeated takes:} Conduct a user study in which participants perform a line, receive feedback, and then perform it again, allowing analysis of perceived improvement in emotional alignment and confidence.
+\end{itemize}
+
+\subsection{Project overview}
+
+RehearseAI is built around a script-first rehearsal workflow intended to resemble the process of practising a scene. The system operates through five main stages.
+
+\begin{enumerate}
+    \item \textbf{Script input and parsing:} The user imports or pastes a script, which is then separated into individual speaker turns. Each line is stored in a structured form so that the system can identify who speaks, what is said, and which lines belong to the user.
+
+    \item \textbf{Role selection and turn-based rehearsal:} The user selects the role they want to rehearse. Lines spoken by other characters are delivered through text-to-speech, while the user's own lines become recording turns. This creates a simple conversational flow that allows scene practice rather than isolated line reading.
+
+    \item \textbf{Intended emotion assignment:} Each line is given an intended emotional target. The system can suggest this automatically using text-based emotion analysis, but the user is allowed to change it. This is important because the intended delivery of a line may depend on context, subtext, or performance choice rather than the literal wording alone.
+
+    \item \textbf{Recording and feature extraction:} When the user performs a line, the system records the speech and extracts a small set of vocal features linked to delivery style: pace, loudness, pause proportion, pitch variation, and spectral brightness. These measures are used because they are both practical to compute and useful for producing understandable coaching feedback.
+
+    \item \textbf{Comparison and feedback generation:} The extracted features are compared with emotion-linked target bands derived from labelled speech data. Based on the largest mismatch, the system produces immediate feedback for the next take, such as speaking slightly slower, projecting more, adding pauses, or using more pitch movement.
+\end{enumerate}
+
+This structure makes RehearseAI a rehearsal tool rather than a standalone emotion classifier. The user is not simply shown a detected label; instead, the system connects spoken output to an intended performance choice and supports adjustment across repeated takes.
+
+\section{Report structure}
+
+Chapter~2 reviews relevant background on emotion in speech and common emotion models, and motivates why a purely descriptive affect model is insufficient for coaching. It also surveys related work in SER, automated coaching, and dimensional affect resources. Chapter~3 presents the requirements and scope of the system, showing how the background motivates each design choice. Chapter~4 describes the implementation of all system modules. Chapter~5 explains the evaluation methodology. Chapter~6 presents the evaluation results and discussion. Chapter~7 concludes the dissertation and outlines future work.
+
+% ======================================================================
+% CHAPTER 2 — BACKGROUND AND RESEARCH
+% ======================================================================
+\chapter{Background and Research}
+
+
+
+\section{Emotion in speech}
+\label{sec:emotion_in_speech}
+
+Emotion in speech is not carried by a single source of information. When people listen to spoken language, they respond not only to the literal meaning of the words, but also to how those words are delivered. Research in speech emotion analysis commonly distinguishes between these two channels: the linguistic channel, which captures \emph{what} is said, and the acoustic or paralinguistic channel, which captures \emph{how} it is said \cite{elayadi2011survey,ververidis2006emotional}. This distinction is particularly important for RehearseAI because the system depends on both, but uses them at different stages and for different purposes.
+
+In RehearseAI, the script is the starting point of the whole rehearsal process. The user begins by importing or pasting a script. The app then parses it line by line, identifies the speaker attached to each line, and structures the dialogue for rehearsal. Linguistic analysis of the script text is used to suggest an initial intended emotion for each line; acoustic analysis of the user's recorded speech is used later to provide delivery coaching. These two uses are kept separate by design, because conflating them would create a circularity: the system would infer emotion from text, then try to detect that same emotion from audio, rather than using each channel for the task it is best suited to.
+
+This also matters because in acting, the intended emotion of a line is not always obvious from the voice alone. A performer may speak quietly while portraying anger, or deliver a polite line with underlying resentment. RehearseAI therefore treats two questions separately: what is this line \emph{meant} to convey, and how is the user \emph{currently delivering} it? The first is approached through script text and editable intended-emotion labels; the second is approached through acoustic feature extraction.
+
+\subsection{Linguistic features and the role of the script}
+
+Linguistic content can carry affective meaning through word choice, phrasing, and discourse structure. Certain words are associated with more positive or negative meanings, stronger or weaker intensity, and different levels of control \cite{mohammad2018obtaining}. Lexical resources assigning words empirical affective values in terms of valence, arousal, and dominance allow text to be analysed in a more structured way than sentiment polarity alone, and are discussed further in the context of dimensional models in Section~\ref{sec:emotion_models}.
+
+For RehearseAI, text analysis provides a practical way to assign a default intended emotion to each script line when the user first loads a script, rather than requiring every line to be labelled manually. The result is treated as an editable suggestion rather than a ground-truth label. This is essential because in acting, the same words may be performed very differently depending on subtext and character intention, and the literal textual reading may diverge substantially from the rehearsal target.
+
+Script text therefore serves several functions: it provides the structural backbone of the rehearsal session, supports automatic intended-emotion suggestions, and permits those suggestions to be corrected before speaking. Using the script directly also avoids a practical failure mode that arises in many speech-emotion pipelines: if linguistic features are needed from spoken input, automatic speech recognition is required first, and transcription errors then propagate into any subsequent text-based analysis \cite{elayadi2011survey}. RehearseAI sidesteps this entirely because it already has the script.
+
+\subsection{Acoustic and prosodic features}
+\label{sec:acoustic_features}
+
+Although the script provides context and intended meaning, spoken delivery has a major effect on how emotion is perceived. Research in SER has long shown that emotion-related differences can be observed through acoustic properties such as pitch, energy, timing, and spectral shape \cite{elayadi2011survey,ververidis2006emotional,hashem2023survey}.
+
+SER literature commonly groups these into prosodic features, spectral features, and voice-quality features. \textbf{Prosodic features} include pitch, loudness or energy, speaking rate, duration, and pause behaviour; these are strongly associated with activation-related differences, with higher-arousal states tending toward increased energy, faster pace, and greater pitch movement, and lower-arousal states toward quieter, slower, or flatter delivery \cite{elayadi2011survey,ververidis2006emotional,sezgin2012perceptual}. \textbf{Spectral features}---most notably Mel-Frequency Cepstral Coefficients (MFCCs)---are widely used in classification pipelines because they capture speech spectral properties compactly \cite{ververidis2006emotional,lanjewar2015speech}. \textbf{Voice-quality features} such as jitter and shimmer capture phonation stability and may carry information about vocal tension \cite{elayadi2011survey}, though they are sensitive to recording conditions and speaker variability, which reduces their reliability for a mobile rehearsal tool.
+
+\textbf{Spectral brightness} is a further acoustic property relevant to RehearseAI. In broad terms, brightness refers to the relative energy in higher-frequency partials of the speech spectrum. Perceptually, brighter voices are often described as sharper, more cutting, or more present, while darker voices sound softer or more rounded. Research on perceptual audio features for speech has used zero-crossing rate as a proxy for this property, since a higher rate of sign changes in the waveform correlates with higher-frequency content \cite{sezgin2012perceptual}. In the context of acted emotional speech, brightness has been found to vary with the expressed emotional state: states such as \textit{anger} or \textit{excitement} tend toward brighter, more spectrally active delivery, while \textit{sadness} or \textit{neutral} tend toward darker, softer delivery \cite{sezgin2012perceptual,ververidis2006emotional}. For RehearseAI, brightness therefore complements the prosodic metrics by capturing an additional dimension of delivery quality that loudness and pitch variability alone do not fully represent.
+
+Not every useful feature is equally suited to coaching, however. A performer can act on feedback such as ``slow down slightly'' or ``project more'', but feedback expressed as MFCC values or raw spectral energies is meaningless in rehearsal. For this reason, RehearseAI prioritises a small set of features that are both technically practical and directly expressible as acting notes. The five metrics used in the system---pace, loudness, pause proportion, pitch variation, and brightness---are described in full in Chapter~4. The rationale for choosing prosodic and brightness-related cues rather than MFCCs or voice-quality measures is precisely that they can be translated into the kind of direction an actor can apply in the next take.
+
+A further consideration is that arousal-related differences are generally more consistently reflected in acoustics than valence-related differences. Valence often depends more on linguistic meaning, context, and speaker-specific interpretation, and may be difficult to recover from audio alone \cite{elayadi2011survey,hashem2023survey}. This supports the decision to ground intended emotion in the script text rather than in acoustic inference, and to use acoustic analysis mainly for coaching delivery relative to a chosen target.
+
+\section{Emotion models}
+\label{sec:emotion_models}
+
+To support line-level intended-emotion assignment and to build acoustic coaching targets, RehearseAI needs a representation of emotion. Two main families are relevant: categorical models and dimensional models \cite{elayadi2011survey}.
+
+\subsection{Categorical models}
+
+Categorical models represent emotion as a small set of discrete classes. One of the best-known examples is Ekman's basic-emotions framework, which proposes a limited set of prototypical emotions including happiness, sadness, anger, fear, disgust, and surprise \cite{ekman1992argument}. This representation is common in computational work because it is easy to annotate and to use in supervised classification.
+
+It is also the representation used in emotional speech datasets. CREMA-D, for example, contains acted speech labelled with six emotional categories (\textit{anger, disgust, fear, happy, neutral, sad}) validated through perceptual ratings \cite{cao2014crema_plos}. Such datasets are valuable for RehearseAI because they provide concrete empirical evidence of how recognisable emotional deliveries differ acoustically, making them a practical foundation for building acoustic target ranges.
+
+Table~\ref{tab:crema_descriptive} summarises the approximate acoustic character of the six CREMA-D categories as reflected in the empirical data used to construct the system's target tables. These figures are indicative medians rather than precise population statistics; they are included here to make the acoustic targets transparent and to allow the coaching logic in Chapter~4 to be interpreted concretely.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l c c c c c}
+\toprule
+\textbf{Emotion} & \textbf{WPM (approx.)} & \textbf{Loudness (dBFS)} & \textbf{Pause \%} & \textbf{Pitch var.} & \textbf{Brightness} \\
+\midrule
+Angry   & 160--190 & $-$20 to $-$15 & 10--20 & High   & High \\
+Disgust & 130--160 & $-$30 to $-$22 & 15--25 & Med    & Med  \\
+Fear    & 150--180 & $-$28 to $-$20 & 12--22 & High   & Med--High \\
+Happy   & 155--185 & $-$22 to $-$16 & 10--18 & High   & High \\
+Neutral & 130--155 & $-$32 to $-$24 & 18--28 & Low    & Low--Med \\
+Sad     & 110--140 & $-$38 to $-$28 & 25--38 & Low    & Low \\
+\bottomrule
+\end{tabularx}
+\caption{Indicative acoustic profiles of the six CREMA-D emotion anchors, derived from the empirical percentile bands used in the RehearseAI target module. Values are approximate medians for acted English speech; recording and speaker conditions will introduce variation. Brightness is expressed qualitatively (Low/Med/High) because the zero-crossing proxy is not on an absolute scale.}
+\label{tab:crema_descriptive}
+\end{table}
+
+However, fixed categories are not sufficient on their own for acting rehearsal. Performance often involves shades of emotion that do not fit neatly into a small list. A line may need to sound uneasy, restrained, detached, or quietly hopeful. If the system were limited to six labels, it could not represent the more nuanced intentions that scripts routinely require. Section~\ref{sec:related_work_dimensional} discusses how dimensional resources address this limitation.
+
+\subsection{Dimensional models}
+
+Dimensional models represent affect as a position in a continuous space rather than a discrete class \cite{russell1980circumplex}. Russell's circumplex model organises emotion along two main axes: \textit{valence} (how pleasant or unpleasant a state is) and \textit{arousal} (how activated or deactivated it is). This allows emotional intentions to be understood in terms of relative location rather than isolated categories, and makes it possible to reason about emotions that fall between standard labels.
+
+For RehearseAI, dimensional representation is useful at the script level because it supports flexible intended-emotion assignment. A user may want a line to feel tense, calm, excited, or flat---states that may not map cleanly onto a six-label set. A valence--arousal view makes it easier to position these intentions consistently in relation to one another and to derive acoustic targets for them by interpolation from the empirical CREMA-D anchors.
+
+At the same time, a dimensional coordinate is not itself actionable as coaching output. Knowing that a line is intended to sit in the high-arousal, negative-valence region of the circumplex does not directly tell an actor what to do with pace or pitch. The transition from a dimensional description of intended emotion to a concrete set of acoustic targets is therefore a design step, described in Chapter~4, that is not automatically provided by the dimensional model itself.
+
+\medskip
+\noindent\textbf{Valence and the limits of acoustic inference.}
+The asymmetry between arousal and valence in acoustic modelling is an important constraint on what a rehearsal tool can reliably coach. Research consistently shows that arousal-related differences are more directly reflected in acoustics than valence-related ones \cite{elayadi2011survey,hashem2023survey,louwerse2017estimating}. Higher arousal tends to produce stronger energy, faster rate, and more pitch activity; lower arousal tends to be quieter, slower, and less varied. Valence, by contrast, depends more heavily on linguistic meaning, context, and speaker-specific interpretation, and two performances with similar activation levels can have very different dramatic meanings.
+
+This matters for RehearseAI because it means the system cannot simply infer whether a line sounds ``positive'' or ``negative'' from acoustics alone. This is one reason why intended emotion is grounded in the script and the user's own judgment rather than inferred from audio. The acoustic features are used to coach delivery relative to an externally supplied target, not to independently assess the emotional quality of the performance.
+
+\medskip
+\noindent\textbf{How RehearseAI uses both families.}
+The system uses categorical and dimensional emotion representations for different tasks. Categorical data from CREMA-D provides empirical acoustic reference behaviour for six core emotions. Dimensional affect coordinates, drawn from lexical resources such as the Warriner et al.\ norms and the NRC VAD Lexicon \cite{warriner2013norms,mohammad2018obtaining}, provide a principled way to position a broader vocabulary of intended emotions---such as \textit{tense}, \textit{sleepy}, \textit{confident}, or \textit{embarrassed}---in a shared space and to derive acoustic targets for them by interpolation from the CREMA-D anchors. The two representations are thus complementary: categorical data provides the empirical anchors; dimensional coordinates provide the interpolation geometry.
+
+\begin{figure}[t]
+\centering
+\IfFileExists{figures/Circumplex.png}{
+  \includegraphics[width=0.78\textwidth]{figures/Circumplex.png}
+}{
+  \fbox{\parbox{0.78\textwidth}{\vspace{2.2cm}\centering
+  \textcolor{muted}{Placeholder: insert circumplex figure here (e.g., Russell 1980).}\\
+  \textcolor{muted}{Save as \texttt{figures/Circumplex.png} to render.}
+  \vspace{2.2cm}}}
+}
+\caption{Illustration of valence--arousal space. RehearseAI uses this representation to position intended emotions beyond the six CREMA-D categories, and to derive acoustic targets for them by weighted interpolation from empirical anchors. The six CREMA-D emotions occupy approximate positions in this space: \textit{angry} (high arousal, negative valence), \textit{happy} (high arousal, positive valence), \textit{sad} (low arousal, negative valence), and \textit{neutral} (low arousal, near-neutral valence). Extended intended emotions such as \textit{tense} or \textit{bored} can be placed relative to these anchors and their targets derived accordingly.}
+\label{fig:circumplex}
+\end{figure}
+
+\section{Related work}
+\label{sec:related_work}
+
+RehearseAI draws on several related areas of research: Speech Emotion Recognition (SER), automated speaking and delivery coaching, prosody training, and dimensional affect resources. These areas each contribute part of the foundation for the project, but none of them individually addresses the specific problem of scripted acting rehearsal with line-level intended-emotion coaching. This section surveys each area, identifies what it contributes to RehearseAI, and notes where the present project diverges.
+
+\subsection{Speech emotion recognition}
+
+SER has developed from systems based mainly on hand-crafted acoustic descriptors to approaches using deep learning and self-supervised speech representations. Across these approaches, the central task is to map a speech signal to either a categorical emotion label or a position in a continuous affective space \cite{elayadi2011survey,hashem2023survey}. This work is relevant to RehearseAI because it establishes which speech features are commonly associated with emotional expression and which are more or less accessible from audio alone.
+
+One recurring finding in the literature is that arousal is generally more accessible from acoustic features than valence, as discussed in Section~\ref{sec:emotion_models}. Acoustic cues can often distinguish whether speech sounds more activated or more subdued, but struggle to separate emotions that share similar activation levels while differing in emotional meaning \cite{elayadi2011survey,sezgin2012perceptual}. For RehearseAI, this supports the decision not to rely on speech audio alone to determine what a line is meant to express. Standard SER systems are optimised for classification accuracy; RehearseAI is instead concerned with helping a user move their next take closer to an intended delivery. The SER literature therefore informs feature choice and motivates the acoustic emphasis on pace, loudness, pausing, pitch variation, and brightness, but the application goal is different from post-hoc classification.
+
+\paragraph{Deep and self-supervised approaches.}
+More recent SER research uses learned representations rather than manually designed features. Self-supervised speech encoders such as wav2vec-based models produce embeddings that transfer well to downstream emotion-related tasks \cite{hashem2023survey,pepino2021emotion,madanian2023speech}. While such representations can improve robustness, they are not directly usable as coaching output: learned embeddings capture emotion-correlated information but cannot be translated into plain-language rehearsal instructions. This is a key reason why RehearseAI uses interpretable prosodic measures rather than black-box learned features. The gap between predictive accuracy and coaching usefulness is a practical design constraint that much of the SER literature does not need to address but that is central to this project.
+
+\subsection{Automated delivery coaching and prosody training}
+\label{sec:relatedwork_coaching}
+
+Systems designed to coach speaking delivery are more directly relevant to RehearseAI than general SER, because they focus on giving users feedback they can act on.
+
+\paragraph{Real-time speaking coaches.}
+Tools such as \textit{Quantle} illustrate how speech feedback can be made user-facing and interpretable \cite{saukh2019quantle}. Rather than exposing internal model outputs, such systems focus on aspects of delivery that can be adjusted directly. Quantle also highlights the difficulty of applying fixed acoustic standards to all users: people naturally differ in habitual pace, loudness, and vocal range, so rigid thresholds can produce feedback that feels unfair. This motivates the speaker calibration mechanism in RehearseAI, which adjusts target bands relative to the user's own baseline rather than applying universal thresholds.
+
+Acting rehearsal, however, differs from presentation coaching in a fundamental respect. Presentation coaches generally assume that better speaking means moving toward a broadly desirable style---clearer pace, sufficient projection, effective pausing. In acting, there is no single universal optimum: one line may need to sound urgent and energetic, another flat, tense, or emotionally withdrawn. RehearseAI is therefore a conditional coaching system, where feedback is meaningful only relative to the intended emotion of the specific line being rehearsed.
+
+\paragraph{Presentation-training systems.}
+Related work such as \textit{Presentation Trainer} shows that automated coaching becomes more usable when complex behaviour is reduced to a smaller number of meaningful indicators, and that expert knowledge can help identify which features matter most \cite{schneider2015presentation}. This supports RehearseAI's decision to use a compact feature set rather than exposing a broad and opaque internal representation. It also provides a cautionary note: Schneider et al.\ emphasise that such systems should support awareness and configurability rather than enforcing a single ``correct'' style, which is why RehearseAI presents target bands as guidance rather than binary pass/fail thresholds.
+
+\paragraph{Prosody training.}
+Work on computer-assisted prosody training supports the idea that features such as pace, loudness, and pitch movement are not only measurable but trainable through repeated practice \cite{niebuhr2021computer}. Niebuhr demonstrates measurable improvements in prosodic behaviour following feedback on objective features, providing empirical support for the core assumption behind RehearseAI's rehearsal loop. The objective in RehearseAI is narrower, however: rather than general prosodic improvement, the goal is to shape a specific line so that its delivery aligns with an intended emotional reading.
+
+\subsection{Acoustic feature-based SER}
+
+Traditional feature-based SER is relevant because it establishes which parts of the speech signal have been found most useful for emotion-related analysis. Surveys distinguish between prosodic features (pitch, energy, rate, pauses), spectral features (MFCCs), and voice-quality features (jitter, shimmer) \cite{elayadi2011survey,ververidis2006emotional}. As discussed in Section~\ref{sec:acoustic_features}, prosodic features and spectral brightness are most useful for RehearseAI because they can be expressed as actionable coaching instructions.
+
+A recurring issue in feature-based SER is speaker dependence: acoustic measurements reflect anatomy, habitual speaking style, recording setup, and microphone conditions as well as emotion-related behaviour \cite{elayadi2011survey,ververidis2006emotional}. This reinforces the importance of speaker-relative calibration rather than fixed universal thresholds, a point addressed in the implementation (Section~4.6).
+
+\subsection{Dimensional affect resources}
+\label{sec:related_work_dimensional}
+
+A practical limitation of using CREMA-D alone is that its six emotion labels are insufficient for line-by-line acting rehearsal, where users may wish to work with more specific intentions such as \textit{tense}, \textit{confident}, \textit{embarrassed}, or \textit{bored}. Dimensional affect resources address this by providing empirical valence, arousal, and dominance ratings for large English vocabularies \cite{warriner2013norms,mohammad2018obtaining}. These ratings make it possible to assign empirically grounded affective coordinates to emotion words that do not appear directly in CREMA-D, and to derive acoustic targets for them by interpolation in valence--arousal space. This is the mechanism used in RehearseAI to support a broader range of intended emotions than the dataset alone would permit, with the implementation details described in Chapter~4.
+
+\subsection{Interactive feedback systems}
+
+Systems such as \textit{Rhema} demonstrate that immediate, interpretable feedback can shape subsequent performance more effectively than delayed analysis \cite{tanveer2015rhema}. The lesson for RehearseAI is not that acting rehearsal is identical to public-speaking coaching, but that short feedback loops improve skill acquisition. Rhema also reinforces the importance of limiting simultaneous feedback items: users can act more readily on one clear directional instruction than on several parallel corrections. RehearseAI follows this principle by identifying and reporting only the single metric with the largest deviation from the intended target.
+
+\medskip
+\noindent\textbf{Summary and gap.}
+The related work confirms that RehearseAI sits at the intersection of several established research directions without fitting neatly into any one of them. SER provides foundations for feature choice; coaching systems provide models for actionable feedback; dimensional resources extend the emotional vocabulary; prosody training validates the rehearsal-loop premise. What is missing from prior work is a system that combines these elements within a script-driven, line-level acting rehearsal context where intended emotion is treated as a user-controlled parameter rather than a property to be inferred from audio. That gap is what RehearseAI addresses.
+
+% ======================================================================
+% CHAPTER 3 — REQUIREMENTS AND ANALYSIS
+% ======================================================================
+\chapter{Requirements and Analysis}
+\label{ch:reqs}
+
+\section{Proposed approach}
+\label{sec:proposed-approach}
+
+RehearseAI is an acting rehearsal tool designed to provide \emph{emotion-aware, actionable} coaching on spoken delivery for scripted dialogue. The system is structured as a tight rehearsal loop: a script is parsed into ordered (speaker, line) turns; the app plays partner lines via Text-to-Speech (TTS); the user records their own line; and the app returns immediate feedback intended to support a second take aligned with the desired dramatic intention \cite{tanveer2015rhema}.
+
+The design motivations established in Chapter~2 translate into three practical constraints that shape the requirements below: (i) \textbf{low latency} to support rapid iteration \cite{saukh2019quantle}; (ii) \textbf{local-first processing} to reduce privacy risk and avoid network dependence; and (iii) \textbf{low cognitive load}, meaning feedback should remain brief, prioritised, and easy to interpret during rehearsal \cite{tanveer2015rhema}. In particular, the finding from Schneider et al.\ that coaching tools should favour awareness and configurability over enforcement of a single ``correct'' style motivates the use of target bands rather than hard pass/fail thresholds, and the decision to expose user override of intended-emotion labels \cite{schneider2015presentation}.
+
+\label{sec:reqs}
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X c}
+\hline
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\
+\hline
+\multicolumn{3}{l}{\textit{Script and rehearsal loop}}\\
+SR1 & The system must import or accept a scripted dialogue and represent it as ordered (speaker, line) units. & M \\
+SR2 & The system must allow the user to select a role, determining which lines are performed versus played by the system. & M \\
+SR3 & The system must deliver partner lines via TTS in the correct order with basic playback controls (play/pause/replay). & M \\
+SR4 & The system must record the user's line on demand and associate the recording with the corresponding script line. & M \\
+SR5 & The system should support multiple scenes and persist rehearsal sessions for later review. & S \\
+\hline
+\multicolumn{3}{l}{\textit{Feature extraction and feedback}}\\
+FE1 & The system must compute speech rate (WPM) for each recorded line. & M \\
+FE2 & The system must compute a loudness proxy for each recorded line. & M \\
+FE3 & The system must compute pause behaviour for each recorded line (e.g., pause percentage and/or long-pause count). & M \\
+FE4 & The system must compute a pitch-variation proxy (e.g., IQR of $F_0$) for each recorded line. & M \\
+FE5 & The system must compute a spectral brightness proxy (e.g., zero-crossing rate) for each recorded line. & M \\
+FE6 & The system must present per-take feedback immediately after each user recording. & M \\
+FE7 & The system should produce a single prioritised coaching suggestion (one main change) to reduce cognitive load. & S \\
+\hline
+\multicolumn{3}{l}{\textit{Emotion intention and target definition}}\\
+ET1 & The system must allow the user (or script metadata) to specify an intended emotion intention for a line or scene. & M \\
+ET2 & The system must map the selected intention to target bands for the controllable prosodic metrics. & M \\
+ET3 & The system should support intentions beyond a small fixed label set (e.g., via affect-norm coordinates). & S \\
+ET4 & The system could include lightweight personalisation (e.g., baseline shift calibration) to account for speaker differences. & C \\
+\hline
+\multicolumn{3}{l}{\textit{Evaluation instrumentation}}\\
+EV1 & The system must log per-take metrics and feedback outputs for analysis (local storage). & M \\
+EV2 & The system should support a two-take protocol (Take 1 baseline, Take 2 after applying feedback) for evaluation. & S \\
+EV3 & The system could collect in-app user ratings (e.g., intent match, confidence, feedback clarity) per line. & C \\
+\hline
+\end{tabularx}
+\caption{Functional requirements for RehearseAI (MoSCoW prioritisation). FE5 (brightness) was added following the background review in Chapter~2, which identifies spectral brightness as a perceptually relevant delivery cue distinct from loudness and pitch variation \cite{sezgin2012perceptual}.}
+\label{tab:functional-reqs}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X c}
+\hline
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\
+\hline
+\multicolumn{3}{l}{\textit{Performance and robustness}}\\
+NF1 & The system should return feedback with low latency to preserve the rehearsal loop (compute + UI update). & S \\
+NF2 & The system must remain stable across repeated takes and common consumer microphones (no frequent crashes). & M \\
+NF3 & The system should be resilient to moderate background noise (basic denoising/voiced-region robustness). & S \\
+\hline
+\multicolumn{3}{l}{\textit{Privacy and data management}}\\
+NF4 & The system must store recordings and logs locally by default and avoid uploading audio without explicit user action. & M \\
+NF5 & The system should allow users to delete recordings and session logs easily. & S \\
+\hline
+\multicolumn{3}{l}{\textit{Usability and interpretability}}\\
+NF6 & The system must present feedback in an interpretable form (metric readouts + plain-language coaching tip). & M \\
+NF7 & The system should minimise cognitive load by limiting simultaneous feedback items and prioritising one main change. & S \\
+NF8 & The system could provide brief examples or tooltips explaining each metric (WPM, pauses, pitch movement). & C \\
+\hline
+\multicolumn{3}{l}{\textit{Reproducibility and integration}}\\
+NF9 & The system should support reproducible evaluation by exporting logs in a standard format (e.g., CSV/JSON). & S \\
+NF10 & The system should be modular such that the analysis pipeline can be integrated into alternative UIs. & S \\
+NF11 & The system won't depend on specialised sensors (e.g., depth cameras) in the core scope of this project. & W \\
+\hline
+\end{tabularx}
+\caption{Non-functional requirements for RehearseAI (MoSCoW prioritisation).}
+\label{tab:nonfunctional-reqs}
+\end{table}
+
+\section{Summary of scope}
+
+In scope, the project prioritises (i) a stable end-to-end rehearsal loop, (ii) fast computation of a small set of controllable prosodic and brightness metrics, and (iii) an empirically grounded mapping from emotion intentions to actionable target bands. These decisions are motivated by prior evidence that immediate, measurable feedback supports skill development \cite{niebuhr2021computer}, by mobile coaching designs that prioritise local, low-latency feature extraction \cite{saukh2019quantle}, and by expert cautions that feedback tools should emphasise awareness and configurability rather than enforcing a single ``correct'' style \cite{schneider2015presentation}.
+
+Chapter~7 maps the completed implementation back against these requirements to indicate which were fully met, partially met, or deferred.
+
+% ======================================================================
+% CHAPTER 4 — IMPLEMENTATION
+% ======================================================================
+\chapter{Implementation}
+
+\section{Implementation overview}
+
+RehearseAI is implemented as a mobile application using React Native, Expo, and TypeScript. The implementation combines a screen-based interface with service modules for script parsing, text-based emotion suggestion, intended-emotion representation, acoustic target construction, speaker calibration, local persistence, speech-feature extraction, and coaching generation.
+
+At system level, the app has two phases. The first is an \emph{initialisation phase}, in which the user prepares a rehearsal session by entering or restoring a script, optionally using the guided script builder, optionally calibrating the device, reviewing intended emotions, and selecting a role. The second is an \emph{iterative rehearsal phase}, in which the app alternates between partner-line playback, user-line recording, feature extraction, scoring, and feedback.
+
+The implementation keeps detected emotion and intended emotion separate throughout. Detected emotion is the coarse label produced by the text-analysis stage. Intended emotion is the user-selected dramatic target attached to each script line and later used by the target and coaching modules. The two may differ, and the user is always in control of the intended target.
+
+\section{User interface and interaction flow}
+
+\subsection{System flow}
+
+Figure~\ref{fig:systemflow} shows the full screen-level flow of the current application. The figure separates the initialisation phase from the iterative rehearsal loop. Script input, guided script construction, calibration, emotion review, and character selection prepare session state. The rehearsal screen then executes the same interaction cycle repeatedly until the scene finishes.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/SystemFlowImage.png}
+    \caption{System flow of RehearseAI. The figure separates session initialisation from the iterative rehearsal loop and shows how local persistence and calibration interact with the main screen flow.}
+    \label{fig:systemflow}
+\end{figure}
+
+\subsection{Initialisation phase}
+
+The home screen provides three top-level actions: continuing the last draft, opening the guided script builder, and opening voice calibration. The script-input screen supports direct manual entry using the format \texttt{Name: text}, one turn per line, and also exposes recent saved scripts restored from local storage. The parser reads each line, locates the first colon, extracts the speaker name and spoken text, ignores empty rows, and rejects any line that does not satisfy the required name--text format.
+
+The guided builder provides an alternative script-entry route. It breaks construction into three screens: choosing the number of speaking characters, entering character names, and constructing the script line by line by selecting the speaker and typing the text. Once the builder completes, it generates a valid script string and passes that string back into the standard analysis route.
+
+After the script is available, the app runs line-level text emotion analysis and exposes the emotion-review interface. At this stage, each line already has a detected base emotion, but the user can replace that default with the intended emotion used in rehearsal. The user then proceeds to character selection.
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/r1.jpeg}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/r2.jpeg}
+    \end{minipage}
+    \caption{Home screen and script-input screen. These screens establish the initial session state by restoring an existing draft or accepting a new script for analysis.}
+    \label{fig:r1r2}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/r3.jpeg}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/r4.jpeg}
+    \end{minipage}
+    \caption{Emotion-review and character-selection screens. The initial classifier output becomes editable at line level before the rehearsal role is fixed.}
+    \label{fig:r3r4}
+\end{figure}
+
+\FloatBarrier
+
+\subsection{Iterative rehearsal phase}
+
+The rehearsal screen is the main workspace of the application (Figure~\ref{fig:r5}). It presents the script as an ordered sequence of turns, maintains an active cursor over the current line, distinguishes the user's turns from partner turns, and exposes controls for starting the scene, jumping to the next user line, recording, and continuing after coaching.
+
+Once rehearsal begins, the screen alternates between two execution modes. If the active line belongs to another character, the app synthesises that line with Azure text-to-speech and plays it. If the active line belongs to the selected user role, the app records audio, extracts features, computes a coaching result, and displays the coaching modal. The repeated control loop is:
+
+\[
+\begin{aligned}
+\text{play partner line}
+&\rightarrow \text{record user line} \\
+&\rightarrow \text{extract features} \\
+&\rightarrow \text{score take} \\
+&\rightarrow \text{display coaching} \\
+&\rightarrow \text{repeat or continue.}
+\end{aligned}
+\]
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.42\textwidth]{figures/r5.jpeg}
+    \caption{Rehearsal screen. The app maintains the active line, separates partner playback from user recording, and anchors the iterative rehearsal loop in a single interface.}
+    \label{fig:r5}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/r6.jpeg}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/r7.jpeg}
+    \end{minipage}
+    \caption{Two example coaching outputs. In both cases the modal returns a match score, the measured feature values, and one dominant instruction rather than a long list of simultaneous corrections, consistent with requirement FE7.}
+    \label{fig:r6r7}
+\end{figure}
+
+\FloatBarrier
+
+\section{Script construction and local persistence}
+
+Script handling is implemented in two layers: raw text storage and structured line parsing. The raw script is stored as editable text, while the parsed representation is a list of line objects containing the speaker, line text, detected emotion, intended emotion, and later-derived labels required by rehearsal. The parser iterates over the input line by line, splits on the first colon, trims both sides, and rejects rows that do not satisfy the required \texttt{Name: text} format.
+
+If the parsed script contains the speaker set $S = \{s_1, s_2, \dots, s_n\}$, the implementation enforces $1 \leq |S| \leq 10$. The upper bound is a practical interface constraint that keeps the builder, role-selection screen, and voice-assignment logic manageable on a mobile device.
+
+To support continuity across sessions, the app persists state locally using Expo FileSystem. The stored state contains the last draft text, a small library of recent scripts, and the saved calibration profile.
+
+\section{Emotion analysis and intended-emotion inventory}
+
+For each parsed line, the implementation sends the line text to a Hugging Face inference endpoint and retrieves the top predicted emotion label. That label is then mapped into one of six base internal emotion codes:
+\[
+\{\texttt{ANG}, \texttt{DIS}, \texttt{FEA}, \texttt{HAP}, \texttt{SAD}, \texttt{NEU}\},
+\]
+corresponding to the six CREMA-D categories discussed in Section~\ref{sec:emotion_models} \cite{cao2014crema_plos}.
+
+The app then assigns a default intended emotion from a broader intended-emotion inventory. In the current implementation, this inventory contains: \textit{Calm}, \textit{Relaxed}, \textit{Sad}, \textit{Fatigued}, \textit{Depressed}, \textit{Bored}, \textit{Sleepy}, \textit{Content}, \textit{Happy}, \textit{Excited}, \textit{Surprised}, \textit{Astonished}, \textit{Confident}, \textit{Tense}, \textit{Angry}, \textit{Afraid}, \textit{Guilty}, \textit{Embarrassed}, \textit{Disgusted}, and \textit{Neutral}. Each entry is stored with an identifier, a display label, a valence value, an arousal value, and a closest base emotion code. The dimensional coordinates follow the circumplex view of affect \cite{russell1980circumplex} and are derived from the Warriner et al.\ norms and the NRC VAD Lexicon \cite{warriner2013norms,mohammad2018obtaining}.
+
+\section{Acoustic target construction}
+
+The target module stores empirical percentile bands for five metrics under the six base emotion anchors:
+\[
+\text{loudness},\quad \text{pitch variability},\quad \text{pause percentage},\quad
+\text{brightness},\quad \text{words per minute.}
+\]
+Each metric is represented by a percentile band $b = (p_{25}, p_{50}, p_{75})$, where the three values denote the lower quartile, median, and upper quartile respectively, derived from acted speech in CREMA-D \cite{cao2014crema_plos}. The approximate median values for the base emotions are summarised in Table~\ref{tab:crema_descriptive} in Chapter~2.
+
+For the six base emotions, the target is read directly from the stored table. For any extended intended emotion such as \textit{Bored}, \textit{Sleepy}, \textit{Excited}, \textit{Confident}, \textit{Tense}, or \textit{Embarrassed}, the target is derived by weighted interpolation in valence--arousal space. If the intended emotion has coordinates $(v,a)$ and a base anchor $k$ has coordinates $(v_k,a_k)$, the squared distance is $d_k^2 = (v-v_k)^2 + (a-a_k)^2$ and the anchor weight is:
+\[
+w_k = \frac{1}{0.02 + d_k^2}.
+\]
+For each percentile value in each metric band, the implementation computes:
+\[
+\hat{p} = \frac{\sum_k w_k p_k}{\sum_k w_k},
+\]
+applied independently to $p_{25}$, $p_{50}$, and $p_{75}$ for all five metrics. This produces a full target object for every intended emotion in the inventory. The small constant $0.02$ in the denominator prevents division by zero when an extended emotion coincides exactly with a base anchor, and its value was chosen by informal piloting to give reasonable interpolation behaviour across the full inventory.
+
+\section{Calibration}
+
+The calibration workflow adds a speaker-specific adjustment layer on top of the generic emotion targets, addressing the speaker-dependence concern identified in Section~\ref{sec:related_work}. The user reads a fixed calibration sentence in a normal conversational voice. From that sample, the app extracts three baseline quantities:
+\[
+L_u = \text{baseline loudness}, \qquad
+W_u = \text{baseline WPM}, \qquad
+P_u = \text{baseline pause percentage.}
+\]
+
+The calibration code uses the neutral emotion target as a reference. Let $L_0$, $W_0$, and $P_0$ denote the neutral target medians. The implementation computes the following adjustments:
+\[
+\Delta_L = 0.6 \cdot \operatorname{clamp}(L_u - L_0,\,-8,\,8),
+\]
+\[
+\alpha_W = 1 + \operatorname{clamp}\!\left(\frac{W_u - W_0}{220},\,-0.18,\,0.18\right),
+\]
+\[
+\Delta_P = 0.2 \cdot \operatorname{clamp}(P_u - P_0,\,-10,\,10).
+\]
+The loudness band is shifted by $\Delta_L$, the pause band shifted by $\Delta_P$, and the WPM band scaled by $\alpha_W$. Pitch variability and brightness remain unchanged. The scaling factors (0.6 for loudness, 0.2 for pause) and the clamp bounds are implementation choices intended to give partial rather than full adjustment towards the user's baseline, limiting overcorrection from atypical calibration samples. They were arrived at through informal piloting rather than optimisation. The general motivation---that user-relative baselines produce fairer feedback than universal thresholds---is consistent with the broader literature on speaker-normalised speech assessment \cite{kisic2022speechcalibration}, though the specific rules here are designed for the mobile rehearsal context rather than copied from a laboratory protocol.
+
+Calibration also affects partner-line playback. The playback-rate adjustment is:
+\[
+r = \operatorname{round}\!\left(
+\operatorname{clamp}\!\left(\frac{W_u - W_0}{6},\,-12,\,12\right)
+\right),
+\]
+where $r$ is used as a percentage rate override in the Azure TTS request.
+
+\section{Speech processing and feature extraction}
+
+When the user records a line, the app samples a short-time amplitude sequence $A = \{a_1,a_2,\dots,a_n\}$ where $0 \leq a_i \leq 1$, and when available a zero-crossing proxy sequence $Z = \{z_1,z_2,\dots,z_m\}$. The feature extractor derives five take-level values from these sequences, consistent with the perceptual audio feature literature \cite{sezgin2012perceptual,elayadi2011survey,ververidis2006emotional}.
+
+If the frame hop is $h$ seconds and the amplitude sequence length is $n$, the take duration is $T = nh$.
+
+\paragraph{Loudness} uses the median normalised amplitude:
+\[
+L = -90 + 80\cdot \operatorname{med}(A).
+\]
+
+\paragraph{Pause percentage} uses a silence threshold of $0.08$. If $N_{\text{silent}} = |\{a_i \in A : a_i < 0.08\}|$, then:
+\[
+P = 100 \cdot \frac{N_{\text{silent}}}{n}.
+\]
+
+\paragraph{Brightness} uses the zero-crossing proxy when available:
+\[
+B = 1 + \frac{1}{m}\sum_{i=1}^{m} z_i,
+\]
+which acts as a proxy for the relative spectral energy in higher frequencies \cite{sezgin2012perceptual}. Perceptually, higher values correspond to a brighter, more cutting delivery; lower values correspond to a softer, darker delivery. When the zero-crossing sequence is absent, brightness falls back to mean absolute frame difference:
+\[
+B = 1 + \frac{1}{n-1}\sum_{i=2}^{n}|a_i-a_{i-1}|.
+\]
+
+\paragraph{Pitch variability} is an interquartile-range proxy derived from the amplitude sequence:
+\[
+Q = \min(12,\max(0,12\cdot \operatorname{IQR}(A))).
+\]
+This is a coarse amplitude-envelope proxy for pitch movement rather than a true $F_0$ estimate. It captures whether a delivery is dynamically varied or flat, but does not resolve individual pitch contours. For a mobile coaching tool where the goal is directional feedback (``use more pitch movement'' versus ``reduce excessive variation''), this level of resolution is sufficient; a more accurate $F_0$ extractor would increase computation and latency without improving the quality of the coaching tip the user receives.
+
+\paragraph{Speaking rate} uses the script text rather than an automatic transcript:
+\[
+\text{WPM} =
+\begin{cases}
+0, & T \leq 0.2 \text{ or } N_w = 0,\\[4pt]
+60\cdot \dfrac{N_w}{T}, & \text{otherwise,}
+\end{cases}
+\]
+where $N_w$ is the word count of the script line. This approach avoids the transcription errors that would arise from running ASR on each take, but it introduces a limitation: the WPM estimate treats the entire recorded duration as speech time. It therefore cannot distinguish between a user who pauses mid-line and one who speaks the words continuously---both will receive the same WPM value if their total take duration is equal. In practice this is partially mitigated by the separate pause-percentage metric, which captures within-line silence independently of rate. Nonetheless, users who habitually insert long pauses between phrases will receive slightly lower apparent WPM estimates than their actual speaking rate, and this should be borne in mind when interpreting rate-related feedback.
+
+\section{Scoring and feedback generation}
+
+The coaching module compares the recorded feature vector against the calibrated target band for the selected intended emotion. For each metric, the implementation computes a band score relative to the target band $(p_{25}, p_{50}, p_{75})$. If $x$ lies within $[p_{25},p_{75}]$, the band score is $1$. If it lies outside, the score decreases linearly with distance from the nearest band boundary, normalised by twice the interquartile width. This gives full credit to takes within the central target region and degrades smoothly outside it, which is more suitable for coaching than a hard pass/fail threshold.
+
+The final coaching score is the weighted sum:
+\[
+S = 0.35\,s_L + 0.30\,s_W + 0.20\,s_Q + 0.10\,s_B + 0.05\,s_P,
+\]
+where $s_L$, $s_W$, $s_Q$, $s_B$, and $s_P$ are the band scores for loudness, words per minute, pitch variability, brightness, and pause percentage respectively. These weights are engineering choices arrived at through informal piloting rather than learned from data. They reflect the design goal of prioritising cues that are perceptually prominent and directly adjustable: loudness and speaking rate receive the greatest weight because they are the clearest and most immediately changeable delivery cues; pitch variability is next because it strongly affects perceived expressiveness; brightness and pause percentage receive lower weights because they are more weakly estimated in the present pipeline and more sensitive to short utterances and recording conditions. The sensitivity of the final score to these weights has not been formally evaluated and represents a limitation of the current implementation.
+
+Feedback text is generated separately from the numeric score. The implementation identifies the metric with the largest normalised deviation from its target band and returns one direction-specific coaching message---for example, increasing pace versus slowing pace, or projecting more versus reducing excess force. This single-tip strategy is consistent with the design principle established in Chapter~2 and reflected in requirement FE7: in a rehearsal setting, one dominant instruction is easier to apply in the next take than several simultaneous corrections. If all deviations are zero, the app returns a confirmation message, functioning as reinforcement rather than correction.
+
+\section{Requirements coverage}
+
+Table~\ref{tab:req_coverage} summarises which requirements from Chapter~3 were met in the current implementation.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+\textbf{Requirement Group} & \textbf{Status} & \textbf{Notes} \\
+\midrule
+SR1--SR4 & Met & Script import, role selection, TTS playback, and line recording are implemented. \\
+SR5 & Met & Session state persists locally; rehearsal remains organised around single-scene sessions. \\
+FE1--FE5 & Met & WPM, loudness, pause percentage, pitch variability, and brightness are computed. \\
+FE6--FE7 & Met & Feedback is returned immediately after each take and presented as a single prioritised coaching instruction. \\
+ET1--ET3 & Met & Intended-emotion selection, target mapping, and extended intended-emotion vocabulary are implemented. \\
+ET4 & Partially met & Speaker calibration adjusts loudness, WPM, and pause targets, but does not yet personalise pitch variability or brightness. \\
+EV1--EV3 & Met & Per-take metrics, the two-take protocol, and in-app ratings are supported. \\
+NF1--NF4 & Met & Low-latency operation, general stability, and local persistence are implemented; noise robustness remains basic rather than fully modelled. \\
+NF5--NF7 & Met & The interface supports deletion-related control, low cognitive load, and single-tip feedback presentation. \\
+NF8 & Deferred & Metric tooltips are not implemented. This remains a low-priority usability extension. \\
+NF9--NF11 & Met & Log export, modular analysis structure, and operation without specialised sensors are all supported. \\
+\bottomrule
+\end{tabularx}
+\caption{Requirements coverage summary. All Must requirements are met. The main partial item is speaker calibration, which currently adjusts loudness, speaking rate, and pause behaviour but not pitch variability or brightness.}
+\label{tab:req_coverage}
+\end{table}
+
+\section{Implementation summary}
+
+The implemented system combines a multi-route initialisation phase, local persistence, speaker calibration, line-level intended-emotion assignment, derived acoustic target construction, lightweight speech-feature extraction, and a repeated rehearsal loop within a single mobile application. The processing pipeline is:
+
+\[
+\begin{aligned}
+\text{script input or builder}
+&\rightarrow \text{text emotion suggestion} \\
+&\rightarrow \text{intended-emotion selection} \\
+&\rightarrow \text{target construction} \\
+&\rightarrow \text{optional calibration adjustment} \\
+&\rightarrow \text{recording and feature extraction} \\
+&\rightarrow \text{weighted coaching.}
+\end{aligned}
+\]
+
+This structure enables RehearseAI to operate as a practical rehearsal system. All Must requirements and the majority of Should requirements are met, as summarised in Table~\ref{tab:req_coverage}.
+
+% ======================================================================
+% CHAPTER 5 — EVALUATION METHODOLOGY
+% ======================================================================
+\chapter{Evaluation Methodology}
+\label{ch:evaluation_methodology}
+
+\section{Evaluation design}
+
+The evaluation used a repeated-take design. For each tested line, participants first performed an initial reading (Take~1), then received RehearseAI feedback, and finally performed the same line again (Take~2). This structure makes it possible to measure immediate change after a single feedback cycle, which matches the core intended use of the system.
+
+A within-subjects, repeated-take design is appropriate here for several reasons. It directly mirrors the rehearsal loop the system is designed to support, making ecological validity higher than a between-subjects design would be. It also controls for participant-level variation, so that any Take~1 to Take~2 change can plausibly be attributed to the feedback rather than to pre-existing differences between groups. A between-subjects design (some participants receiving feedback, others not) would have provided a stronger causal comparison but would have required a larger sample to achieve adequate power, which was not feasible for this prototype evaluation. The key limitation is therefore that the present results cannot rule out a pure repetition effect---participants may improve from Take~1 to Take~2 simply because they have performed the line once, regardless of the feedback content. The qualitative data and the variation in change scores across emotion types are used to partially address this, as discussed in Chapter~6.
+
+Two studies were conducted. Study~1 evaluated the system across a mixed set of emotions, while Study~2 focused on a smaller set of low-energy emotions that emerged as a problematic case in Study~1. Both studies used the same take--feedback--retake structure.
+
+\section{Participants}
+
+The evaluation involved six participants. All were reported to have intermediate acting or performance experience and were fluent English speakers. The small sample was chosen to allow repeated-take evaluation across multiple emotions per participant rather than a single observation per person; each participant contributed four line-level observations per study. The sample is therefore best understood as a convenience sample of plausible end users, and the results should be treated as indicative rather than definitive. Patterns that appear consistently across most or all participants carry more weight than those that appear in one or two cases; inferential statistics are not reported because the sample size does not support reliable significance testing.
+
+All participants completed the study on iPhone devices. Most used headphones, though one participant completed part of the session in a noisy room, which may have affected acoustic measurements for that participant.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l c c c c c c}
+\toprule
+\textbf{Item} & \textbf{P1} & \textbf{P2} & \textbf{P3} & \textbf{P4} & \textbf{P5} & \textbf{P6}\\
+\midrule
+Acting / performance experience & Int. & Int. & Int. & Int. & Int. & Int. \\
+Comfort speaking scripts aloud & High & Med & High & Med & High & Med \\
+Native / fluent language & EN & EN & EN & EN & EN & EN \\
+Device used today & iPhone & iPhone & iPhone & iPhone & iPhone & iPhone \\
+Headphones used & Yes & No & Yes & Yes & No & Yes \\
+Notes (optional) & -- & noisy room & -- & -- & -- & -- \\
+\bottomrule
+\end{tabularx}
+\caption{Participant background summary.}
+\label{tab:eval_background}
+\end{table}
+
+\section{Procedure}
+
+\subsection{Study 1}
+
+The first study tested four target emotions: \textit{tense}, \textit{confident}, \textit{excited}, and \textit{bored}. Each participant performed one line for each emotion, following the procedure: (1) perform the line (Take~1); (2) receive RehearseAI feedback; (3) perform the same line again (Take~2); (4) complete short ratings. This produced 24 line-level observations in total.
+
+\subsection{Study 2}
+
+The second study tested four low-energy emotions: \textit{sad}, \textit{depressed}, \textit{bored}, and \textit{calm}. The same repeated-take structure was used, producing a further 24 observations. \textit{Bored} was retained from Study~1 to allow a direct comparison and to assess whether its behaviour in Study~1 was consistent or anomalous.
+
+\section{Measures}
+
+\subsection{Per-line ratings}
+
+After each line, participants rated: whether the feedback made sense (\textit{Yes}, \textit{Somewhat}, or \textit{No}); Take~1 and Take~2 intended-emotion match (numeric scale); and Take~1 and Take~2 delivery confidence (numeric scale). For each line, two delta scores were computed:
+\[
+\Delta \text{ intent} = \text{Take 2 intent} - \text{Take 1 intent},
+\qquad
+\Delta \text{ confidence} = \text{Take 2 confidence} - \text{Take 1 confidence}.
+\]
+Positive values indicate improvement, zero indicates no change, and negative values indicate a lower self-rating after feedback.
+
+Self-ratings are appropriate as primary outcomes for a rehearsal-support application because the user's own sense of alignment with the intended emotion and confidence in the delivery are part of what the system aims to improve. However, they are subjective and may be influenced by increased critical awareness following feedback: a participant who reads the feedback carefully may apply a stricter standard to Take~2 than to Take~1, producing a negative delta even when the objective delivery has improved. This is noted where relevant in the analysis.
+
+\subsection{Broader user feedback}
+
+In addition to line-level ratings, participants completed usability and clarity ratings, a short workload block, and open-ended comments. These distinguish between problems in the feedback logic itself and more general usability issues.
+
+\section{Data analysis}
+
+Given the small sample, analysis is descriptive throughout. No inferential statistics are reported. The main outcomes examined are: mean change in intended-emotion match and confidence, counts of positive, zero, and negative deltas per emotion, and frequency of ``Yes'', ``Somewhat'', and ``No'' responses for feedback sense. These are examined first by individual emotion and then by grouped higher-energy versus lower-energy conditions.
+
+Qualitative comments support interpretation of patterns that could not be distinguished from the quantitative data alone. In particular, they help determine whether negative deltas reflect a failure of the feedback logic or an increase in self-critical awareness following feedback.
+
+\section{Methodological limitations}
+
+Several limitations should be acknowledged. First, the absence of a no-feedback control condition means that repetition effects cannot be separated from feedback effects. Second, self-ratings are subject to the increased-awareness confound described above. Third, environmental conditions varied slightly between participants. Fourth, the decision to run Study~2 was motivated by a pattern observed in Study~1, meaning the evaluation developed iteratively rather than being fixed entirely in advance, which introduces some risk of overfitting the study design to early results. These limitations are discussed further in Chapter~6.
+
+% ======================================================================
+% CHAPTER 6 — EVALUATION RESULTS AND DISCUSSION
+% ======================================================================
+\chapter{Evaluation Results and Discussion}
+\label{ch:results_discussion}
+
+\section{Usability context}
+
+Before examining the emotion-specific results, it is important to establish that the system was generally usable. Poor line-level results would be difficult to interpret if the interface itself had been confusing, so the usability baseline matters.
+
+Participants rated the application highly on ease of use and on whether it helped improve the second take. The lowest mean rating concerned the clarity of the displayed metrics, especially pitch-related feedback. This suggests that the main limitations observed in the emotion-specific results were not caused by general usability breakdown, but were more closely tied to how the feedback behaved for specific emotional targets.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Item} & \textbf{Mean} & \textbf{SD} \\
+\midrule
+Easy to understand and use & 4.33 & 0.52 \\
+Tip specific enough to act on & 4.00 & 0.63 \\
+Feedback aligned with intended emotion & 3.67 & 0.52 \\
+Helped improve second take & 4.33 & 0.52 \\
+Metrics understandable & 3.50 & 0.55 \\
+\bottomrule
+\end{tabular}
+\caption{Usability and clarity summary from Study~1 ($n=6$, five-point scale). Means and standard deviations are reported for descriptive purposes; the sample is too small for inferential statistics.}
+\label{tab:results_usability_summary}
+\end{table}
+
+Workload ratings were also generally low, suggesting that the take--feedback--retake loop remained practical rather than frustrating.
+
+\section{Study 1 and Study 2 results}
+
+The clearest pattern in the evaluation is the difference in outcomes between higher-energy and lower-energy target emotions.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Emotion} & \textbf{Mean $\Delta$ intent} & \textbf{Mean $\Delta$ conf} & \textbf{Positive} & \textbf{Zero} & \textbf{Negative} \\
+\midrule
+Bored & $-$0.17 & $-$0.17 & 1 & 3 & 2 \\
+Tense & 1.67 & 1.50 & 6 & 0 & 0 \\
+Confident & 1.17 & 1.17 & 6 & 0 & 0 \\
+Excited & 1.83 & 1.83 & 6 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Study~1 results by emotion ($n=6$ per emotion). Counts refer to intended-emotion match deltas. All figures are descriptive summaries; the sample does not support significance testing.}
+\label{tab:study1_summary}
+\end{table}
+
+In Study~1 (Table~\ref{tab:study1_summary}), \textit{excited}, \textit{tense}, and \textit{confident} all produced consistent positive gains across all six participants, while \textit{bored} was the only condition with a negative mean change on both intended-emotion match and confidence. All two ``No'' responses to the feedback-sense question in Study~1 occurred in the \textit{bored} condition. This localises the early difficulty clearly: the system was not perceived as broadly incoherent, but as specifically less appropriate for one emotion.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Emotion} & \textbf{Mean $\Delta$ intent} & \textbf{Mean $\Delta$ conf} & \textbf{Positive} & \textbf{Zero} & \textbf{Negative} \\
+\midrule
+Sad & 1.17 & 1.00 & 5 & 0 & 1 \\
+Depressed & 0.50 & 0.50 & 4 & 1 & 1 \\
+Bored & 0.33 & 0.50 & 3 & 2 & 1 \\
+Calm & 0.83 & 0.67 & 4 & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\caption{Study~2 results by emotion ($n=6$ per emotion). All figures are descriptive summaries.}
+\label{tab:study2_summary}
+\end{table}
+
+Study~2 (Table~\ref{tab:study2_summary}) confirmed that low-energy emotions are not uniformly problematic. \textit{Sad} produced the strongest gains among the low-energy set, with a mean delta of $+1.17$ on intended-emotion match---lower than the strongest high-energy conditions but clearly positive. \textit{Calm} was moderate; \textit{depressed} and \textit{bored} remained weaker and less consistent. This suggests a spectrum even within the low-energy category: \textit{sad} retains enough distinctive acoustic character---slower pace, softer delivery---for the feedback loop to remain directionally useful, whereas \textit{bored} and \textit{depressed} may be harder to distinguish acoustically from disengaged or insufficiently expressive performance.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l c c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Group} & \textbf{Mean $\Delta$ intent} & \textbf{Mean $\Delta$ conf} & \textbf{Negative intent deltas} & \textbf{``No'' feedback responses} \\
+\midrule
+Higher-energy ($n=18$) & 1.56 & 1.50 & 0/18 & 0/18 \\
+Lower-energy ($n=30$) & 0.53 & 0.50 & 6/30 & 6/30 \\
+\bottomrule
+\end{tabularx}
+\caption{Cross-study comparison of higher-energy and lower-energy emotion groups (descriptive summaries only).}
+\label{tab:cross_study_summary}
+\end{table}
+
+Table~\ref{tab:cross_study_summary} shows the grouped comparison. The higher-energy group achieved approximately three times the mean improvement of the lower-energy group and showed no negative outcomes at all, while the lower-energy group contained all of the ``No'' feedback responses and over a fifth of its observations resulted in negative deltas. These proportions (0/18 versus 6/30 negative outcomes) suggest a meaningful difference in the system's usefulness across emotion types, though the small sample means the proportions should be treated as indicative rather than precise.
+
+\section{Qualitative interpretation and discussion}
+
+The open-ended comments help explain the low-energy difficulty. Several participants noted that the feedback appeared to push them toward more energy or variation when they were intentionally aiming for a flat or restrained delivery. This was especially visible for \textit{bored}. These comments suggest the issue is not random noise: in some cases the system was working against the participant's dramatic intention, because it could not distinguish between \textit{intentional flatness} and \textit{insufficient expressiveness}. From the perspective of a compact acoustic feature set, both produce similar measurements---low pitch variation, low loudness, slow pace---and the system has no mechanism to determine which interpretation applies.
+
+This is consistent with prior work on acoustic emotion recognition. Carlier et al.\ report that higher-arousal emotions are associated with higher speech intensity, fundamental frequency, and speech rate, whereas lower-arousal emotions such as sadness and boredom show lower values on these same cues, and that arousal is the emotional dimension most readily detected from voice acoustics \cite{carlier2022}. RehearseAI's metrics---pace, loudness, pausing, pitch variation, and brightness---are all activation-related measures, so it is predictable that the system is better suited to coaching activation changes than to distinguishing emotional nuances within the low-arousal region.
+
+The negative deltas also require careful interpretation. Kluger and DeNisi's meta-analysis of feedback interventions found that feedback improved performance on average but decreased it in over one third of cases \cite{kluger1996}, and that the effect depends strongly on what level of the task hierarchy the feedback addresses. Their analysis is highly relevant here: the negative deltas in RehearseAI are concentrated in the most subtle, low-energy conditions, which is precisely where a simple acoustic coaching system is least able to address the right level of the task. Moreover, a negative self-rating delta does not necessarily mean the objective delivery worsened: as noted in Chapter~5, participants who read the feedback may apply stricter self-standards to Take~2, producing lower ratings even when delivery has improved. The negative deltas in the low-energy conditions may therefore reflect increased awareness of the intended target combined with difficulty in meeting it, rather than feedback that actively harmed performance.
+
+\section{Implications for RehearseAI}
+
+These findings sharpen the contribution in two ways. First, they provide evidence that RehearseAI functions effectively as a rehearsal aid for emotions with sufficiently distinctive and controllable vocal cues. Second, they identify a specific boundary condition: the current system is less reliable for low-energy emotions, especially those whose intended delivery overlaps acoustically with disengagement or underplaying.
+
+From a system-design perspective, addressing this limitation would likely require at minimum: better disambiguation guidance at the coaching level (e.g., distinguishing ``intentional restraint'' from ``more energy needed''), possibly richer acoustic features that are more sensitive to subtle tonal differences, and potentially the use of linguistic context alongside acoustic features to help distinguish emotionally meaningful flatness from expressive insufficiency. These points are treated as future work in Chapter~7.
+
+\section{Chapter summary}
+
+RehearseAI was generally understandable and usable, and produced clear second-take gains for the three higher-energy emotions tested. The strongest gains appeared for \textit{excited}, \textit{tense}, and \textit{confident}; low-energy emotions produced smaller and less consistent improvements, with \textit{bored} and \textit{depressed} being the weakest conditions. This pattern is consistent with the literature suggesting that arousal-related vocal cues are more reliably detected from voice acoustics than subtle low-arousal differences \cite{carlier2022}. The presence of negative deltas in the low-energy conditions is not inconsistent with the broader feedback literature, which shows that feedback interventions can worsen performance in a substantial minority of cases, particularly when feedback does not address the right level of the task \cite{kluger1996}. The overall conclusion is that RehearseAI is effective but emotion-dependent in its effectiveness.
+
+% ======================================================================
+% CHAPTER 7 — CONCLUSION
+% ======================================================================
+\cleardoublepage
+\chapter{Conclusion}
+
+\section{Achievement of aims and requirements}
+
+The overall aim---to develop and evaluate a rehearsal assistant that helps users practise scripted lines through immediate and understandable feedback on vocal delivery---is achieved at prototype level.
+
+The system implements an end-to-end rehearsal workflow meeting all Must requirements and the majority of Should requirements (Table~\ref{tab:req_coverage}). The central perform--feedback--retake loop is realised in a working mobile application. Vocal behaviour is translated into feedback users can act on, using a compact set of five interpretable metrics. The implementation extends beyond a single-session prototype with saved draft recovery, recent-script persistence, and speaker calibration. The evaluation provides evidence that the feedback is useful for higher-energy target emotions, and identifies a specific limitation for low-energy emotions. The one partial gap in requirements coverage is ET4 (speaker calibration for pitch and brightness), which is deferred to future work.
+
+\section{Main contributions}
+
+RehearseAI makes five main contributions to the design of speech coaching tools for creative practice:
+
+\begin{itemize}
+    \item \textbf{A script-first rehearsal workflow} in which acting practice is organised around structured speaker turns rather than isolated speech clips, integrating script parsing, text-based emotion suggestion, and role-based playback into a single session structure.
+
+    \item \textbf{A principled separation of detected and intended emotion,} reflecting the acting-rehearsal reality that a performer's dramatic intention may differ from what either a literal script reading or an acoustic classifier would suggest.
+
+    \item \textbf{A coaching-oriented speech-analysis pipeline} built around five explainable features---pace, loudness, pause proportion, pitch variation, and brightness---selected for usability as well as technical practicality, with explicit acknowledgement of the limitations of amplitude-based proxies for pitch and brightness.
+
+    \item \textbf{A practical target-construction method} combining empirical reference behaviour from CREMA-D with a dimensional valence--arousal interpolation scheme, allowing a broader inventory of intended emotions to be supported within the same coaching framework. The method is transparent: the approximate acoustic character of each base emotion anchor is documented (Table~\ref{tab:crema_descriptive}), making the system's targets interpretable and reproducible.
+
+    \item \textbf{A repeated-take evaluation design} focused on immediate improvement rather than classification accuracy, yielding both positive evidence of effectiveness for higher-energy emotions and an honest characterisation of the system's boundary conditions.
+\end{itemize}
+
+\section{Interpretation of findings}
+
+RehearseAI is not equally effective across all emotions. For higher-energy targets---\textit{tense}, \textit{confident}, \textit{excited}---the system produced consistent positive gains across all participants. For lower-energy targets, the picture is more mixed: \textit{sad} retained enough distinctive prosodic character to support useful coaching, while \textit{bored} and \textit{depressed} were substantially less consistent.
+
+The fundamental difficulty with low-energy emotions is not merely that their acoustic signals are weaker, but that intentional restraint and insufficient expressiveness can produce acoustically indistinguishable profiles. A compact feature-based system lacks the contextual information to separate these cases. This difficulty would challenge any system based solely on prosodic features, and is not an artefact of the particular feature set or weights chosen here.
+
+\section{Limitations}
+
+Four limitations should be clearly acknowledged. First, the evaluation sample of six participants is small, and results should be treated as indicative rather than definitive. Second, the absence of a no-feedback control condition means repetition effects cannot be separated from feedback effects. Third, self-ratings introduce an increased-awareness confound, particularly for negative deltas in low-energy conditions. Fourth, the scoring weights and calibration scaling factors were arrived at through informal piloting rather than systematic optimisation, and the sensitivity of coaching outcomes to these choices has not been formally evaluated.
+
+\section{Future work}
+
+\begin{itemize}
+    \item \textbf{Larger and more diverse user studies,} including a no-feedback control condition, to establish whether the observed patterns hold at scale and to isolate the effect of the feedback from repetition.
+
+    \item \textbf{External assessment alongside self-ratings,} such as listener judgements or expert acting feedback, to provide an independent check on whether Take~2 is genuinely perceived as closer to the intended emotion.
+
+    \item \textbf{Improved handling of low-energy emotions,} potentially through more context-sensitive disambiguation guidance, richer acoustic features sensitive to tonal quality or voice texture, or the combination of acoustic and linguistic cues to distinguish intentional restraint from insufficient expressiveness.
+
+    \item \textbf{Extended speaker calibration,} personalising pitch and brightness targets in addition to the three metrics currently calibrated, to reduce the speaker-dependence limitation identified in the feature extraction pipeline.
+
+    \item \textbf{Video and multimodal analysis,} extending the system beyond voice alone to capture facial expression, gaze, and posture, which would be especially valuable for emotions that are difficult to distinguish from speech features alone.
+
+    \item \textbf{Formal evaluation of the scoring weights and calibration parameters,} to replace the current informally piloted constants with empirically grounded values.
+\end{itemize}
+
+\section{Final conclusion}
+
+RehearseAI demonstrates that a lightweight, emotion-aware rehearsal assistant built around interpretable speech feedback is both technically achievable and practically useful. The implemented loop---script preparation, intended-emotion assignment, role-based playback, user recording, feature comparison, and immediate coaching---supports repeated line practice in a form that users can understand and respond to.
+
+Where the system is less reliable---low-energy emotional states defined by restraint rather than activation---the limitation is not incidental. It reflects a genuine boundary in what compact acoustic feature sets can currently resolve when the task requires distinguishing dramatically meaningful flatness from insufficient expressiveness. This defines a clear direction for future development and a meaningful research question that extends beyond the scope of this prototype.
+
+RehearseAI does not attempt to replace acting teachers or reduce performance to a score. What it demonstrates is something more specific: that speech technology, applied carefully and with interpretability as a non-negotiable design constraint, can give performers a clearer target for the next take. Within the context of rehearsal, that is a practical and replicable contribution.
+
+\printbibliography
+
+\end{document}
